@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/portrait-home.jpg">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
   <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -125,11 +125,11 @@
     </div>
 
     <a class="explore-feature" href="#discovery">
-      <img src="assets/img/diw-printer-front.jpg" loading="lazy" width="1050" height="1400" alt="Front view of the custom two-nozzle 3D printer with twin syringes above a heated aluminum bed">
+      <img src="assets/img/alarm-clock-page.jpg" loading="lazy" width="800" height="800" alt="The AlarmWeather clock screen showing the time, a weather card with a cloud icon and 47 degrees, and a stand-up countdown">
       <div class="txt">
         <span class="k">&#9733; Featured &middot; Discovery Project</span>
-        <h3>A 3D printer that makes light-powered jumping robots</h3>
-        <p>Our team built a two-nozzle 3D printer from scratch so we could print tiny soft robots that leap up to 10 times their own length when UV light hits them.</p>
+        <h3>A talking desk clock that keeps my habits on track</h3>
+        <p>I turned my embedded-systems lab kit into a clock that wakes me with a spoken weather report, reminds me to stand up every 90 minutes, and tells me when to go to bed.</p>
         <span class="go">Read the full story <svg><use href="#i-arrow"/></svg></span>
       </div>
     </a>
@@ -367,8 +367,21 @@
     <div class="project-grid">
       <a class="project-card is-featured reveal" href="#discovery">
         <div class="thumb">
-          <img src="assets/img/diw-structure-uv.jpg" loading="lazy" width="1400" height="1050" alt="A small 3D-printed soft actuator glowing under UV light">
+          <img src="assets/img/alarm-clock-page.jpg" loading="lazy" width="800" height="800" alt="The AlarmWeather clock screen showing the time, a weather card with a cloud icon and 47 degrees, and a stand-up countdown">
           <span class="pc-ribbon">&#9733; Discovery Project</span>
+        </div>
+        <div class="body">
+          <div class="sub">ECE 1100 Discovery Project &middot; Fall 2026</div>
+          <h3>AlarmWeather: A Talking Desk Clock</h3>
+          <p class="summary">A desk clock I built on an ESP32 that wakes me with a spoken weather report, reminds me to stand up, and tells me when to go to bed.</p>
+          <div class="pc-stat"><b>330&times;</b>faster sound updates after I tracked down a timing bug</div>
+          <span class="more">Read the full story <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+
+      <a class="project-card reveal" href="#project-diw">
+        <div class="thumb">
+          <img src="assets/img/diw-structure-uv.jpg" loading="lazy" width="1400" height="1050" alt="A small 3D-printed soft actuator glowing under UV light">
         </div>
         <div class="body">
           <div class="sub">Research &middot; Project Leader &middot; 2025 &ndash; Present</div>
@@ -444,13 +457,286 @@
   </div>
 </section>
 
-<!-- ===================== PROJECT DETAIL: Discovery (DIW printer) ===================== -->
+<!-- ===================== PROJECT DETAIL: Discovery (AlarmWeather clock) ===================== -->
 <section id="discovery" class="page project-page alt" data-parent="projects" data-title="Discovery Project">
   <div class="container">
     <a class="back-link" href="#projects"><svg><use href="#i-arrow"/></svg> All projects</a>
     <article class="feature">
       <header class="feature-head">
         <span class="ribbon">&#9733; Discovery Project Feature</span>
+        <h2>AlarmWeather: A Talking Desk Clock That Keeps My Habits on Track</h2>
+        <div class="meta">
+          <span><b>Course</b> ECE 1100 Discovery Project</span>
+          <span><b>Role</b> Solo builder</span>
+          <span><b>Hardware</b> ESP32-C6 microcontroller</span>
+          <span><b>Timeline</b> Fall 2026</span>
+        </div>
+      </header>
+      <div class="feature-body">
+        <div class="ppo">
+          <div class="in-short">
+            <b>In short</b>
+            <p>I turned my embedded-systems lab kit into a desk clock that wakes me at 8:00 and reads the day&rsquo;s weather out loud, reminds me to stand up every 90 minutes, and tells me when it is time for bed. The board has no sound chip, so I taught it to speak using fast on/off switching and recorded words.</p>
+          </div>
+          <div class="kpis">
+            <div><b>330&times;</b><span>Faster sound updates after I tracked down a timing bug</span></div>
+            <div><b>134</b><span>Recorded words it stitches into sentences</span></div>
+            <div><b>16,000</b><span>Sound samples it plays every second</span></div>
+          </div>
+
+          <h3><span class="num">01</span>The Problem</h3>
+          <p>
+            Like many engineering students, I spend long stretches at my desk. It is easy to sit for three hours without
+            standing up, push bedtime past 1&nbsp;a.m., and start the morning by reaching for my phone to check the weather,
+            which quickly turns into scrolling. I wanted one small device on my desk that handles these habits without a
+            phone: wake me up and tell me what the day looks like, nudge me to move, and tell me when to stop for the night.
+          </p>
+          <p>
+            My first pitch was to turn the desk lamp in my room into a voice-controlled smart lamp. That meant working with the
+            lamp&rsquo;s 120-volt wall power, and while rewiring it I made a mistake that tripped my apartment&rsquo;s circuit
+            breaker. That was a clear warning that household wiring is not something to experiment with alone in my room, so I
+            dropped the lamp and kept the part I cared about most: a device that talks and helps with my daily routine, running
+            entirely on 5-volt USB power. I also gave myself a constraint: use only the lab kit from my ECE&nbsp;2035 class, an
+            ESP32-C6 microcontroller board, a 1.44-inch color screen, four buttons, a joystick, and a tiny speaker driven by a
+            single transistor (Fig.&nbsp;3).
+          </p>
+
+          <h3><span class="num">02</span>The Process</h3>
+          <p>I split the work into must-have features, nice-to-haves, and stretch goals, and built the riskiest part first.</p>
+          <ol>
+            <li>
+              <strong>Making it talk.</strong> The board has no audio chip, so I switch the speaker&rsquo;s transistor on and
+              off 62,500 times per second, far above human hearing, and change the &ldquo;on&rdquo; time 16,000 times per second
+              to trace the shape of a voice. I generated 134 clips (numbers from 0 to 110, weather words, and reminder
+              sentences) with a computer voice, cleaned them up with a Python script, and stored 2&nbsp;MB of audio on the
+              board. It builds sentences such as &ldquo;Today will be cloudy, with a high of 57 degrees&rdquo; by playing clips
+              back to back.
+            </li>
+            <li>
+              <strong>Going online.</strong> Over Wi-Fi, the clock sets itself from an internet time server and downloads
+              the forecast for the Georgia Tech campus every 30 minutes over a secure HTTPS connection (Fig.&nbsp;9).
+            </li>
+            <li>
+              <strong>Scheduling reminders.</strong> At 8:00 the alarm beeps until I press a button, then reads the forecast;
+              another button snoozes it. At 23:30 and midnight it tells me to wind down, and from 9:00 to 23:00 it asks me to
+              stand up after every 90 minutes of sitting (Figs.&nbsp;6&ndash;8). A demo button jumps the clock to ten
+              seconds before any event, so I can show every feature in a short presentation.
+            </li>
+            <li>
+              <strong>Designing the screen.</strong> I laid out each page pixel by pixel and drew eight weather icons, from
+              sun to thunderstorm, using only circles, lines, and rectangles (Fig.&nbsp;4, Fig.&nbsp;5, and Fig.&nbsp;11). Only the parts that
+              change are redrawn, so the screen never flickers.
+            </li>
+          </ol>
+
+          <h3><span class="num">03</span>What Went Wrong, and How I Fixed It</h3>
+          <ol>
+            <li>
+              <strong>The voice was quiet, low, and choppy.</strong> Instead of blaming the speaker, I added code that counts
+              processor clock cycles. One call to the standard PWM function took about 180&nbsp;microseconds, almost three
+              times the 62.5&nbsp;microseconds available for each sound sample, so every sentence played at about one-third
+              speed. Writing the three hardware registers directly cut that to 0.55&nbsp;microseconds, 330 times faster
+              (Fig.&nbsp;10). Now a sentence that should take 5,309&nbsp;milliseconds takes exactly that.
+            </li>
+            <li>
+              <strong>The project would not build.</strong> The compiler failed with confusing errors because its toolchain
+              cannot handle a space in a folder name. Renaming one folder fixed it.
+            </li>
+            <li>
+              <strong>Wi-Fi said &ldquo;network not found.&rdquo;</strong> My phone hotspot was on, but my laptop showed it
+              was running on the 5&nbsp;GHz band, because the phone itself was connected to my apartment&rsquo;s Wi-Fi. This
+              chip only supports 2.4&nbsp;GHz. Turning off the phone&rsquo;s Wi-Fi moved the hotspot to 2.4&nbsp;GHz, and the
+              clock connected in seconds.
+            </li>
+          </ol>
+
+          <h3><span class="num">04</span>The Outcome</h3>
+          <p>
+            The finished clock keeps internet-accurate time, shows live weather, and beeps and speaks every reminder. At first
+            the voice still sounded quiet and muffled; after I rebuilt the speaker wiring on the breadboard, it became much
+            louder and clearer. The demo video shows every feature, including the weather preview, in about 80 seconds
+            (Fig.&nbsp;2).
+          </p>
+          <p>
+            <strong>ECE skills I gained:</strong> real-time embedded C on FreeRTOS, a timer interrupt that must finish in
+            microseconds, using PWM as a simple digital-to-analog converter, driving a speaker through a transistor switch,
+            talking to a display over a serial (UART) link, and using Wi-Fi, HTTPS, and JSON on a microcontroller. Most of all,
+            I learned to debug with measurements (cycle counts, serial logs, and error codes) instead of guesses.
+          </p>
+          <p>
+            <strong>Final thoughts:</strong> building something I use every day made embedded systems click for me and
+            strengthened my interest in my Circuit Technology and Robotics threads, where hardware and firmware meet. Next, I
+            would add a small audio amplifier chip for a louder, clearer voice, a 3D-printed case with a battery, and a
+            joystick menu for changing alarm times. I used Claude, an AI assistant, to help me develop parts of the software,
+            and I tested every feature on the real hardware myself.
+          </p>
+
+          <details class="tech">
+            <summary>Technical details for engineers</summary>
+            <ul>
+              <li>Hardware: ESP32-C6-DevKitC-1 (160&nbsp;MHz RISC-V, 2.4&nbsp;GHz Wi-Fi&nbsp;6); uLCD-144G2 128&nbsp;&times;&nbsp;128 display over UART at 115,200&nbsp;baud; speaker on GPIO3 through a 2N3904 and a 300&nbsp;&Omega; base resistor; four push buttons and a five-way navigation switch.</li>
+              <li>Firmware: C on ESP-IDF&nbsp;6.1 (PlatformIO) with FreeRTOS tasks for the UI and scheduler, weather download, and Wi-Fi/SNTP; custom partition table with a 5&nbsp;MB app partition (3.3&nbsp;MB used).</li>
+              <li>Audio: LEDC 8-bit PWM at 62.5&nbsp;kHz; a GPTimer interrupt at 16&nbsp;kHz writes the duty register directly, because <code>ledc_set_duty()</code> rewrites the C6&rsquo;s LEDC gamma-fade RAM on every call (~29,000 cycles); 50&nbsp;ms fade in/out to avoid pops; full on/off &ldquo;1-bit&rdquo; mode for alarm beeps.</li>
+              <li>Voice pipeline: Windows text-to-speech &rarr; Python (300&nbsp;Hz high-pass, tanh compression, 8-bit PCM) &rarr; C arrays; sentences assembled at run time from phrase clips plus number clips 0&ndash;110.</li>
+              <li>Network: SNTP with US Eastern daylight-saving rules; Open-Meteo forecast API over HTTPS with the ESP-IDF certificate bundle; small custom JSON field parser.</li>
+              <li>Display: text placed to the pixel with the Goldelox &ldquo;move origin&rdquo; command; icons built from circles, lines, and rectangles; only changed regions are redrawn.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="feature-media">
+          <figure class="media wide">
+            <div class="frame"><span class="tag">Video &middot; Original</span>
+              <video src="assets/media/alarmweather-demo.mp4" poster="assets/img/alarm-demo-poster.jpg" controls playsinline preload="metadata" aria-label="Demo video of the AlarmWeather clock: the wake-up alarm and spoken weather report, the bedtime and stand-up reminders, and the weather preview cycling through all eight kinds of weather">
+                <track kind="captions" src="assets/media/alarmweather-demo.vtt" srclang="en" label="English" default>
+              </video>
+            </div>
+            <figcaption><span class="fig-no">FIG. 2</span>Demo (81&nbsp;s, sound on): the wake-up alarm and spoken weather report, the bedtime and stand-up reminders, and the weather preview flipping through all eight kinds of weather. Captions show what the clock says.
+              <span class="source">Original video recorded and edited by me, 2026</span></figcaption>
+          </figure>
+          <figure class="media">
+            <div class="frame"><span class="tag">Original</span><img src="assets/img/alarm-setup.jpg" loading="lazy" width="1400" height="1050" alt="The whole build on one breadboard: the ESP32-C6 board with a glowing green LED on the right, four push buttons, a small speaker and a joystick on the left, many jumper wires, and the color screen held up above it showing the clock"></div>
+            <figcaption><span class="fig-no">FIG. 3</span>The whole build on one breadboard: the ESP32-C6 board (right), four buttons, the speaker and joystick (left), and the screen.
+              <span class="source">My own photo, 2026</span></figcaption>
+          </figure>
+          <figure class="media square">
+            <div class="frame"><span class="tag">Original</span><img src="assets/img/alarm-clock-page.jpg" loading="lazy" width="800" height="800" alt="The clock page on the small color screen: date and Wi-Fi bars at the top, the time 19:57 in large cyan digits with a seconds bar, a weather card with a cloud icon and 47 degrees, a stand-up countdown, and a tip"></div>
+            <figcaption><span class="fig-no">FIG. 4</span>The main clock page: time with a seconds bar, a live weather card, the next stand-up reminder, and a rotating tip.
+              <span class="source">My own photo, 2026</span></figcaption>
+          </figure>
+          <div class="pair">
+            <figure class="media square">
+              <div class="frame"><span class="tag">Original</span><img src="assets/img/alarm-weather-page.jpg" loading="lazy" width="800" height="800" alt="The weather page: a cloud icon, the word CLOUDY, three tiles showing a high of 57 degrees, a low of 42 degrees, and 3 percent rain, and the advice Wear a jacket"></div>
+              <figcaption><span class="fig-no">FIG. 5</span>Weather page: today&rsquo;s high, low, and chance of rain.
+                <span class="source">My own photo</span></figcaption>
+            </figure>
+            <figure class="media square">
+              <div class="frame"><span class="tag">Original</span><img src="assets/img/alarm-wake.jpg" loading="lazy" width="800" height="800" alt="Wake-up alarm screen with a ringing alarm clock icon whose hands point to 8:00 and the text WAKE UP, It's 08:00, PB0 stop, PB1 snooze 10 min"></div>
+              <figcaption><span class="fig-no">FIG. 6</span>Wake-up alarm at 8:00.
+                <span class="source">My own photo</span></figcaption>
+            </figure>
+          </div>
+          <div class="pair">
+            <figure class="media square">
+              <div class="frame"><span class="tag">Original</span><img src="assets/img/alarm-standup.jpg" loading="lazy" width="800" height="800" alt="Stand-up reminder screen with a stick figure stretching its arms up and the text STAND UP, Sitting 90 min"></div>
+              <figcaption><span class="fig-no">FIG. 7</span>Stand-up reminder after 90 minutes of sitting.
+                <span class="source">My own photo</span></figcaption>
+            </figure>
+            <figure class="media square">
+              <div class="frame"><span class="tag">Original</span><img src="assets/img/alarm-bedtime.jpg" loading="lazy" width="800" height="800" alt="Bedtime reminder screen with a crescent moon and stars and the text BEDTIME, Good night"></div>
+              <figcaption><span class="fig-no">FIG. 8</span>Bedtime reminder at midnight.
+                <span class="source">My own photo</span></figcaption>
+            </figure>
+          </div>
+          <figure class="media">
+            <div class="frame">
+          <svg class="diagram" viewBox="0 0 400 250" role="img" aria-labelledby="aw-sys-title">
+            <title id="aw-sys-title">Block diagram of the AlarmWeather clock: buttons and joystick feed the ESP32-C6, which drives the screen and speaker and gets time and weather over Wi-Fi</title>
+            <defs>
+              <pattern id="aw-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#18395c" stroke-width="1"/></pattern>
+              <marker id="aw-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#dbe4ee"/></marker>
+            </defs>
+            <rect width="400" height="250" fill="url(#aw-grid)"/>
+            <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+              <!-- internet -->
+              <rect x="40" y="12" width="140" height="34" rx="6" fill="#0f2f52" stroke="#5f7fa3"/>
+              <text x="110" y="27" fill="#dbe4ee">Internet time</text><text x="110" y="40" fill="#8fa2b8" font-size="10">SNTP</text>
+              <rect x="220" y="12" width="140" height="34" rx="6" fill="#0f2f52" stroke="#5f7fa3"/>
+              <text x="290" y="27" fill="#dbe4ee">Weather forecast</text><text x="290" y="40" fill="#8fa2b8" font-size="10">Open-Meteo &#183; HTTPS</text>
+              <path d="M110 46v20h180M290 46v20M200 66v22" stroke="#b3a369" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              <text x="210" y="82" fill="#b3a369" font-size="10" text-anchor="start">Wi-Fi 2.4 GHz</text>
+              <!-- microcontroller -->
+              <rect x="135" y="92" width="130" height="60" rx="7" fill="#b3a369"/>
+              <text x="200" y="118" fill="#001a33" font-weight="700" font-size="14">ESP32-C6</text>
+              <text x="200" y="136" fill="#001a33" font-size="10">160 MHz &#183; FreeRTOS</text>
+              <!-- inputs -->
+              <rect x="12" y="92" width="86" height="26" rx="5" fill="#0f2f52" stroke="#5f7fa3"/><text x="55" y="109" fill="#dbe4ee">4 buttons</text>
+              <rect x="12" y="126" width="86" height="26" rx="5" fill="#0f2f52" stroke="#5f7fa3"/><text x="55" y="143" fill="#dbe4ee">Joystick</text>
+              <path d="M98 105h33M98 139h33" stroke="#dbe4ee" stroke-width="2" marker-end="url(#aw-arrow)"/>
+              <!-- outputs -->
+              <rect x="302" y="92" width="86" height="26" rx="5" fill="#0f2f52" stroke="#5f7fa3"/><text x="345" y="109" fill="#dbe4ee">LCD screen</text>
+              <rect x="302" y="126" width="86" height="26" rx="5" fill="#0f2f52" stroke="#5f7fa3"/><text x="345" y="143" fill="#dbe4ee">Speaker</text>
+              <path d="M265 105h33M265 139h33" stroke="#dbe4ee" stroke-width="2" marker-end="url(#aw-arrow)"/>
+              <text x="282" y="100" fill="#8fa2b8" font-size="9">UART</text>
+              <text x="282" y="134" fill="#8fa2b8" font-size="9">PWM</text>
+              <!-- memory and schedule -->
+              <path d="M170 152v38M230 152v38" stroke="#b3a369" stroke-width="2"/>
+              <rect x="70" y="190" width="120" height="44" rx="6" fill="#0f2f52" stroke="#b3a369"/>
+              <text x="130" y="208" fill="#b3a369">Voice clips</text><text x="130" y="223" fill="#8fa2b8" font-size="10">2 MB in flash</text>
+              <rect x="210" y="190" width="120" height="44" rx="6" fill="#0f2f52" stroke="#b3a369"/>
+              <text x="270" y="208" fill="#b3a369">Reminders</text><text x="270" y="223" fill="#8fa2b8" font-size="10">8:00 &#183; 90m &#183; 0:00</text>
+            </g>
+          </svg>
+            </div>
+            <figcaption><span class="fig-no">FIG. 9</span>How it fits together: buttons in, screen and speaker out, and time and weather from the internet.
+              <span class="source">Diagram I created</span></figcaption>
+          </figure>
+          <figure class="media">
+            <div class="frame">
+          <svg class="diagram" viewBox="0 0 400 220" role="img" aria-labelledby="aw-time-title">
+            <title id="aw-time-title">Bar chart: one sound update took 180 microseconds before the fix and 0.55 microseconds after, against a budget of 62.5 microseconds</title>
+            <rect width="400" height="220" fill="#0b1e33"/>
+            <g font-family="JetBrains Mono, monospace" font-size="11">
+              <text x="20" y="30" fill="#dbe4ee" font-size="12" font-weight="700">Time to update one sound sample</text>
+              <path d="M120 50v122" stroke="#5f7fa3"/>
+              <text x="112" y="83" fill="#dbe4ee" text-anchor="end">Before fix</text>
+              <rect x="120" y="66" width="234" height="24" rx="3" fill="#e06c75"/>
+              <text x="348" y="83" fill="#001a33" text-anchor="end" font-weight="700">180 &#181;s</text>
+              <text x="112" y="133" fill="#dbe4ee" text-anchor="end">After fix</text>
+              <rect x="120" y="116" width="3" height="24" rx="1" fill="#98c379"/>
+              <path d="M201 50v122" stroke="#b3a369" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="206" y="60" fill="#b3a369" font-size="10">budget: 62.5 &#181;s (16 kHz)</text>
+              <text x="210" y="133" fill="#98c379" font-weight="700">0.55 &#181;s (330&#215; faster)</text>
+              <g fill="#8fa2b8" font-size="10" text-anchor="middle"><text x="120" y="188">0</text><text x="185" y="188">50</text><text x="250" y="188">100</text><text x="315" y="188">150</text><text x="380" y="188">200</text></g>
+              <text x="250" y="206" fill="#8fa2b8" font-size="10" text-anchor="middle">microseconds</text>
+            </g>
+          </svg>
+            </div>
+            <figcaption><span class="fig-no">FIG. 10</span>The bug behind the slow, low voice: each sound update took longer than the time it had. Writing the hardware registers directly made it 330&times; faster.
+              <span class="source">Chart I created from my own measurements</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="feature-extra ppo">
+        <h3><span class="num">05</span>Every Screen and Sentence at a Glance</h3>
+        <p>The table lists every sound the clock makes and exactly what it says, and Fig.&nbsp;11 shows its main screen for all eight kinds of weather.</p>
+        <div class="table-wrap">
+          <table class="voice-table">
+            <thead>
+              <tr><th scope="col">Situation</th><th scope="col">When</th><th scope="col">Sound</th><th scope="col">What it says</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wake-up alarm</td><td>8:00 every day; PB0 stops it, PB1 snoozes it for 10&nbsp;minutes</td><td>Beeps until a button is pressed</td><td><q>Good morning! It&rsquo;s time to get up.</q> Then the weather report below.</td></tr>
+              <tr><td>Weather report</td><td>After the alarm, or anytime with PB1 or a joystick press</td><td>&mdash;</td><td><q>Today will be cloudy, with a high of 57 degrees, and a low of 42 degrees. The chance of rain is 3 percent.</q> Plus one tip: <q>Don&rsquo;t forget your umbrella!</q> (rain 50% or more), <q>It&rsquo;s cold outside. Wear a warm jacket.</q> (low below 45&nbsp;&deg;F), or <q>Have a great day!</q></td></tr>
+              <tr><td>Weather preview</td><td>Joystick up/down on the weather page (sample data, marked PREVIEW)</td><td>&mdash;</td><td><q>Today will be rainy.</q> (one of the eight kinds of weather)</td></tr>
+              <tr><td>Stand-up reminder</td><td>After 90&nbsp;minutes of sitting, between 9:00 and 23:00</td><td>Chime, repeated every 30&nbsp;seconds</td><td><q>You have been sitting for an hour and a half. Time to stand up and stretch!</q></td></tr>
+              <tr><td>Bedtime warning</td><td>23:30</td><td>Chime</td><td><q>Bedtime is in thirty minutes. Time to start winding down.</q></td></tr>
+              <tr><td>Bedtime</td><td>Midnight</td><td>Chime</td><td><q>It&rsquo;s midnight. Time to go to sleep. Good night!</q></td></tr>
+              <tr><td>No forecast</td><td>Weather requested before any data has arrived</td><td>&mdash;</td><td><q>Sorry, I could not get the weather report.</q></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="media natural">
+          <div class="frame"><span class="tag">Simulation</span><img src="assets/img/weather-screens.svg" loading="lazy" width="1480" height="972" alt="Eight drawings of the red uLCD-144G2 screen module, each showing the clock page at 14:05 with a different weather card: sunny 68 degrees, partly sunny 64, cloudy 53, foggy 51, drizzle 50, rainy 54, snowy 26, and stormy 71, with each one's high, low, and chance of rain"></div>
+          <figcaption><span class="fig-no">FIG. 11</span>The main clock page for each of the eight kinds of weather, drawn on a model of the uLCD-144G2 screen. Positions, colors, and icon shapes come from the clock&rsquo;s own drawing code, with the same sample numbers as its preview mode. Click to enlarge.
+            <span class="source">Simulation I generated from my firmware&rsquo;s layout code</span></figcaption>
+        </figure>
+      </div>
+    </article>
+    <nav class="project-pager" aria-label="Project navigation">
+      <a class="btn btn-outline" href="#projects">All projects</a>
+      <a class="btn btn-navy" href="#project-diw">Next: Jumping Soft Robots <svg><use href="#i-arrow"/></svg></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===================== PROJECT DETAIL: DIW printer (research) ===================== -->
+<section id="project-diw" class="page project-page alt" data-parent="projects" data-title="Jumping Soft Robots">
+  <div class="container">
+    <a class="back-link" href="#projects"><svg><use href="#i-arrow"/></svg> All projects</a>
+    <article class="feature">
+      <header class="feature-head">
+        <span class="ribbon">Research Project</span>
         <h2>A Custom 3D Printer for Light-Powered Jumping Soft Robots</h2>
         <div class="meta">
           <span><b>Role</b> Project Leader</span>
@@ -492,7 +778,7 @@
           <ol>
             <li>
               <strong>Building the printer.</strong> Starting from an open-source frame, I built a printer with two syringe
-              nozzles for about <strong>$240</strong> in parts (Figs.&nbsp;4&ndash;5). I added a heated aluminum bed with a
+              nozzles for about <strong>$240</strong> in parts (Figs.&nbsp;14&ndash;15). I added a heated aluminum bed with a
               temperature sensor so the inks dry evenly, built a leveling platform that keeps the nozzle height steady to within
               <strong>0.0008&nbsp;in (0.02&nbsp;mm)</strong>, about a quarter of the width of a human hair, and moved the heavy
               electronics lower so the frame stopped wobbling.
@@ -500,21 +786,21 @@
             <li>
               <strong>Writing the software.</strong> Normal 3D-printing software can only control one material at a time.
               We wrote our own program that takes a regular print file and splits every movement between the two syringes,
-              so the mix can shift gradually from one material to the other. Its desktop app (Fig.&nbsp;3) previews the blend,
+              so the mix can shift gradually from one material to the other. Its desktop app (Fig.&nbsp;13) previews the blend,
               corrects for the small delay between the two syringes, and sends the job straight to the printer.
             </li>
             <li>
               <strong>Tuning the ink.</strong> With my materials teammates, I helped mix light-sensitive inks, and we tested
               many print speeds and temperatures until the crystals in the ink grew neatly lined up with the printing
-              direction (Fig.&nbsp;7).
+              direction (Fig.&nbsp;17).
             </li>
           </ol>
 
           <h3><span class="num">03</span>The Outcome</h3>
           <p>
             The finished printer lines up its two nozzles to within <strong>0.004&nbsp;in (0.1&nbsp;mm)</strong> and can print
-            smooth blends between materials in a single job (Fig.&nbsp;6). The small actuators we printed jump again and again
-            under UV light (Fig.&nbsp;2): up to <strong>10 times their own body length</strong>, pushing with a force about
+            smooth blends between materials in a single job (Fig.&nbsp;16). The small actuators we printed jump again and again
+            under UV light (Fig.&nbsp;12): up to <strong>10 times their own body length</strong>, pushing with a force about
             <strong>820 times their own weight</strong>.
           </p>
           <p>
@@ -540,41 +826,41 @@
             <div class="frame"><span class="tag">Video &middot; Original</span>
               <video src="assets/media/diw-jump.mp4" poster="assets/img/diw-structure-uv.jpg" controls muted loop playsinline preload="metadata" aria-label="Video of a printed light-responsive structure jumping under UV light"></video>
             </div>
-            <figcaption><span class="fig-no">FIG. 2</span>A printed actuator snapping and jumping under UV light.
+            <figcaption><span class="fig-no">FIG. 12</span>A printed actuator snapping and jumping under UV light.
               <span class="source">Original video recorded by my team and me, 2025</span></figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><span class="tag">Original &middot; Software</span><img class="contain" src="assets/img/diw-slicer-gui.jpg" loading="lazy" width="1600" height="893" alt="Screenshot of our dual-ink slicing software showing print settings, blend modes, zone settings, and printer connection controls"></div>
-            <figcaption><span class="fig-no">FIG. 3</span>Our own slicing software: choose how the two inks blend, set the mix for each zone, and send the job straight to the printer.
+            <figcaption><span class="fig-no">FIG. 13</span>Our own slicing software: choose how the two inks blend, set the mix for each zone, and send the job straight to the printer.
               <span class="source">Software and screenshot by my team and me</span></figcaption>
           </figure>
           <div class="pair">
             <figure class="media">
               <div class="frame"><span class="tag">Original</span><img src="assets/img/diw-printer-wiring.jpg" loading="lazy" width="1050" height="1400" alt="Rear view of the red-framed two-nozzle printer showing the controller board and wiring"></div>
-              <figcaption><span class="fig-no">FIG. 4</span>Rear view: controller board, motor drivers, and relocated power supply.
+              <figcaption><span class="fig-no">FIG. 14</span>Rear view: controller board, motor drivers, and relocated power supply.
                 <span class="source">My own photo</span></figcaption>
             </figure>
             <figure class="media">
               <div class="frame"><span class="tag">Original</span><img src="assets/img/diw-printer-front.jpg" loading="lazy" width="1050" height="1400" alt="Front view of the two-nozzle printer with twin syringes above the heated aluminum bed"></div>
-              <figcaption><span class="fig-no">FIG. 5</span>Front view: twin syringe nozzles above the heated bed.
+              <figcaption><span class="fig-no">FIG. 15</span>Front view: twin syringe nozzles above the heated bed.
                 <span class="source">My own photo</span></figcaption>
             </figure>
           </div>
           <figure class="media">
             <div class="frame"><span class="tag">Original</span><img src="assets/img/diw-gradient-print.jpg" loading="lazy" width="1400" height="1050" alt="Four printed squares on an aluminum plate, each with a different ink mix"></div>
-            <figcaption><span class="fig-no">FIG. 6</span>Four squares printed in one job, each with a different ink mix.
+            <figcaption><span class="fig-no">FIG. 16</span>Four squares printed in one job, each with a different ink mix.
               <span class="source">Photo by my team and me</span></figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><span class="tag">Original</span><img src="assets/img/diw-microscope-crystals.jpg" loading="lazy" width="1400" height="1050" alt="Microscope image of long blue and red crystals lined up diagonally, with a 100 micrometer scale bar"></div>
-            <figcaption><span class="fig-no">FIG. 7</span>Under the microscope: crystals grow lined up with the printing direction (scale bar: 100&nbsp;&micro;m).
+            <figcaption><span class="fig-no">FIG. 17</span>Under the microscope: crystals grow lined up with the printing direction (scale bar: 100&nbsp;&micro;m).
               <span class="source">Optical microscope image by my team and me</span></figcaption>
           </figure>
         </div>
       </div>
     </article>
     <nav class="project-pager" aria-label="Project navigation">
-      <a class="btn btn-outline" href="#projects">All projects</a>
+      <a class="btn btn-outline" href="#discovery"><svg class="flip"><use href="#i-arrow"/></svg> Previous: Discovery Project</a>
       <a class="btn btn-navy" href="#project-pcb">Next: Multi-Sensor Circuit Board <svg><use href="#i-arrow"/></svg></a>
     </nav>
   </div>
@@ -605,7 +891,7 @@
           <h3><span class="num">02</span>The Process</h3>
           <p>I designed the board in KiCad around a small RP2040 microcontroller and connected six parts: a motion sensor, a temperature sensor, a magnetic sensor, a switch reader, a color sensor, and a driver for eight RGB lights. A small power-selection circuit picks USB or chain power without letting the two fight each other. I used four copper layers, with the two inner layers for power and ground, to keep signals clean on a board about the size of a credit card (3.15&nbsp;&times;&nbsp;1.97&nbsp;in).</p>
           <h3><span class="num">03</span>The Outcome</h3>
-          <p>The layout is essentially finished (Figs.&nbsp;8&ndash;9). All 106 nets are routed with none left unconnected, using about 800 track segments and 269 vias to move signals between the four layers. Next, I will do a final design review, send the board out for manufacturing, then write the startup code and test each sensor before the competition season.</p>
+          <p>The layout is essentially finished (Figs.&nbsp;18&ndash;19). All 106 nets are routed with none left unconnected, using about 800 track segments and 269 vias to move signals between the four layers. Next, I will do a final design review, send the board out for manufacturing, then write the startup code and test each sensor before the competition season.</p>
           <details class="tech">
             <summary>Technical details for engineers</summary>
             <ul>
@@ -620,12 +906,12 @@
         <div class="feature-media">
           <figure class="media">
             <div class="frame"><span class="tag">Original &middot; 3D Render</span><img class="contain" src="assets/img/pcb-3d.jpg" loading="lazy" width="1600" height="990" alt="KiCad 3D render of the sensor board: eight LEDs along the top, the RP2040 microcontroller in the center, side connectors, push buttons, a USB port, and a blue 8-position DIP switch"></div>
-            <figcaption><span class="fig-no">FIG. 8</span>3D preview of the finished layout: eight status LEDs across the top, the microcontroller in the middle, chain connectors on each side, and an 8-position DIP switch along the bottom.
+            <figcaption><span class="fig-no">FIG. 18</span>3D preview of the finished layout: eight status LEDs across the top, the microcontroller in the middle, chain connectors on each side, and an 8-position DIP switch along the bottom.
               <span class="source">My own KiCad 3D render, 2026</span></figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><span class="tag">Original &middot; Layout</span><img class="contain" src="assets/img/pcb-layout.jpg" loading="lazy" width="1498" height="940" alt="KiCad PCB editor view of the board showing red top-layer copper, green traces, and vias around the central microcontroller"></div>
-            <figcaption><span class="fig-no">FIG. 9</span>The routed layout in KiCad (top layer shown): green lines are copper traces and small circles are vias that carry signals between layers.
+            <figcaption><span class="fig-no">FIG. 19</span>The routed layout in KiCad (top layer shown): green lines are copper traces and small circles are vias that carry signals between layers.
               <span class="source">My own KiCad screenshot, 2026</span></figcaption>
           </figure>
           <figure class="media">
@@ -660,14 +946,14 @@
             </g>
           </svg>
             </div>
-            <figcaption><span class="fig-no">FIG. 10</span>Block diagram: power comes in at the top, data flows left to right, and six sensors share one bus along the bottom.
+            <figcaption><span class="fig-no">FIG. 20</span>Block diagram: power comes in at the top, data flows left to right, and six sensors share one bus along the bottom.
               <span class="source">Diagram I created from the RoboJackets onboarding specification</span></figcaption>
           </figure>
         </div>
       </div>
     </article>
     <nav class="project-pager" aria-label="Project navigation">
-      <a class="btn btn-outline" href="#discovery"><svg class="flip"><use href="#i-arrow"/></svg> Previous: Discovery Project</a>
+      <a class="btn btn-outline" href="#project-diw"><svg class="flip"><use href="#i-arrow"/></svg> Previous: Jumping Soft Robots</a>
       <a class="btn btn-navy" href="#project-stm32">Next: Microcontroller Programming <svg><use href="#i-arrow"/></svg></a>
     </nav>
   </div>
@@ -728,7 +1014,7 @@
             </g>
           </svg>
             </div>
-            <figcaption><span class="fig-no">FIG. 11</span>A short example of the low-level style used throughout the project: four instructions that switch on one part of the chip.
+            <figcaption><span class="fig-no">FIG. 21</span>A short example of the low-level style used throughout the project: four instructions that switch on one part of the chip.
               <span class="source">Illustrative excerpt I wrote</span></figcaption>
           </figure>
         </div>
@@ -777,12 +1063,12 @@
         <div class="feature-media">
           <figure class="media">
             <div class="frame"><span class="tag">Original</span><img src="assets/img/logic-2.jpg" loading="lazy" width="1400" height="1049" alt="Breadboard with logic chips, red indicator LEDs, and many jumper wires"></div>
-            <figcaption><span class="fig-no">FIG. 12</span>A sequential logic prototype with LED outputs under test.
+            <figcaption><span class="fig-no">FIG. 22</span>A sequential logic prototype with LED outputs under test.
               <span class="source">My own photo</span></figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><span class="tag">Original</span><img src="assets/img/logic-3.jpg" loading="lazy" width="1187" height="821" alt="Breadboard with an 8-position switch, logic chips, and LEDs, labeled with input names"></div>
-            <figcaption><span class="fig-no">FIG. 13</span>A combinational circuit with switch inputs and labeled test points.
+            <figcaption><span class="fig-no">FIG. 23</span>A combinational circuit with switch inputs and labeled test points.
               <span class="source">My own photo</span></figcaption>
           </figure>
         </div>
@@ -854,7 +1140,7 @@
           <h3>Undergraduate Research Lead</h3>
           <div class="where">Provincial-Level Innovation Training Program &middot; Advisor: Prof. Wenwen Xu</div>
           <ul>
-            <li>Wrote the funded proposal and led a five-student team from four majors (see the <a href="#discovery">Discovery Project Feature</a>).</li>
+            <li>Wrote the funded proposal and led a five-student team from four majors (see the <a href="#project-diw">3D printer project</a>).</li>
             <li>Divided the work into hardware, software, and materials tracks and presented our mid-term results at the program&rsquo;s formal review defense.</li>
             <li>Contributing to a software copyright, a patent application, and a journal manuscript.</li>
           </ul>
@@ -879,7 +1165,7 @@
           </div>
           <figure class="media">
             <div class="frame"><img src="assets/img/student-council.jpg" loading="lazy" width="1400" height="1050" alt="Large group photo of the SCUPI Student Council seated on a staircase"></div>
-            <figcaption><span class="fig-no">FIG. 14</span>The SCUPI Student Council team I led during the 2025&ndash;2026 academic year.
+            <figcaption><span class="fig-no">FIG. 24</span>The SCUPI Student Council team I led during the 2025&ndash;2026 academic year.
               <span class="source">SCUPI Student Council, 2026</span></figcaption>
           </figure>
         </div>
@@ -899,12 +1185,12 @@
         <div class="photos">
           <figure class="media">
             <div class="frame"><img src="assets/img/qinghai-team.jpg" loading="lazy" width="1400" height="1050" alt="Team members holding a banner in front of the Przewalski's gazelle education base"></div>
-            <figcaption><span class="fig-no">FIG. 15</span>Our team at the Przewalski&rsquo;s gazelle conservation and education base.
+            <figcaption><span class="fig-no">FIG. 25</span>Our team at the Przewalski&rsquo;s gazelle conservation and education base.
               <span class="source">Sichuan University practice team, 2025</span></figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/qinghai-bus.jpg" loading="lazy" width="1400" height="1052" alt="Four team members smiling together on a bus during the field trip"></div>
-            <figcaption><span class="fig-no">FIG. 16</span>On the road between field sites in Gangcha County.
+            <figcaption><span class="fig-no">FIG. 26</span>On the road between field sites in Gangcha County.
               <span class="source">Personal photo, 2025</span></figcaption>
           </figure>
         </div>
@@ -924,12 +1210,12 @@
         <div class="photos">
           <figure class="media">
             <div class="frame"><img src="assets/img/sif-1.jpg" loading="lazy" width="1400" height="1050" alt="Jiayu Shi in a suit speaking into a microphone in front of a screen displaying SIF 2026 Student Innovation Forum"></div>
-            <figcaption><span class="fig-no">FIG. 17</span>Addressing delegates at the 2026 Student Innovation Forum.
+            <figcaption><span class="fig-no">FIG. 27</span>Addressing delegates at the 2026 Student Innovation Forum.
               <span class="source">SCUPI Student Council, 2026</span></figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/sif-2.jpg" loading="lazy" width="1280" height="836" alt="Group photo of forum delegates and faculty under a 2026 Student Innovation Forum banner"></div>
-            <figcaption><span class="fig-no">FIG. 18</span>Delegates and faculty from participating institutes, April 2026.
+            <figcaption><span class="fig-no">FIG. 28</span>Delegates and faculty from participating institutes, April 2026.
               <span class="source">SCUPI Student Council, 2026</span></figcaption>
           </figure>
         </div>
@@ -957,15 +1243,15 @@
         <div class="mosaic">
           <figure class="media m-main">
             <div class="frame"><img src="assets/img/guitar-2.jpg" loading="lazy" width="1600" height="1067" alt="Jiayu Shi and a friend performing acoustic guitar on stage with microphones and a colorful backdrop"></div>
-            <figcaption><span class="fig-no">FIG. 19</span>Performing an acoustic duet on stage.</figcaption>
+            <figcaption><span class="fig-no">FIG. 29</span>Performing an acoustic duet on stage.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/guitar-3.jpg" loading="lazy" width="1600" height="1067" alt="Two guitarists seated and playing acoustic guitars through a small amplifier"></div>
-            <figcaption><span class="fig-no">FIG. 20</span>Rehearsing through an acoustic amp.</figcaption>
+            <figcaption><span class="fig-no">FIG. 30</span>Rehearsing through an acoustic amp.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/guitar.jpg" loading="lazy" width="1400" height="1050" alt="Jiayu Shi and a friend holding signed acoustic guitars against a stone wall"></div>
-            <figcaption><span class="fig-no">FIG. 21</span>With a friend and our guitars.</figcaption>
+            <figcaption><span class="fig-no">FIG. 31</span>With a friend and our guitars.</figcaption>
           </figure>
         </div>
       </article>
@@ -979,15 +1265,15 @@
         <div class="mosaic mosaic-tall">
           <figure class="media m-tall">
             <div class="frame"><img src="assets/img/cycling-1.jpg" loading="lazy" width="934" height="1400" alt="Cyclist riding a road bike at speed with a motion-blurred green background"></div>
-            <figcaption><span class="fig-no">FIG. 22</span>Holding pace on a training ride.</figcaption>
+            <figcaption><span class="fig-no">FIG. 32</span>Holding pace on a training ride.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/cycling-3.jpg" loading="lazy" width="1080" height="810" alt="A line of cyclists riding together on a park road"></div>
-            <figcaption><span class="fig-no">FIG. 23</span>Leading a team group ride.</figcaption>
+            <figcaption><span class="fig-no">FIG. 33</span>Leading a team group ride.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/cycling-4.jpg" loading="lazy" width="1168" height="780" alt="Cyclist in an orange jersey leaning into a corner during a group ride"></div>
-            <figcaption><span class="fig-no">FIG. 24</span>Cornering with the pack.</figcaption>
+            <figcaption><span class="fig-no">FIG. 34</span>Cornering with the pack.</figcaption>
           </figure>
         </div>
       </article>
@@ -1001,23 +1287,23 @@
         <div class="mosaic mosaic-travel">
           <figure class="media t-tall">
             <div class="frame"><img src="assets/img/travel-dianchi.jpg" loading="lazy" width="1200" height="1600" alt="Jiayu Shi reaching up to feed a seagull in flight over Dianchi Lake under a clear blue sky"></div>
-            <figcaption><span class="fig-no">FIG. 25</span>Feeding seagulls at Dianchi Lake, Yunnan.</figcaption>
+            <figcaption><span class="fig-no">FIG. 35</span>Feeding seagulls at Dianchi Lake, Yunnan.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/travel-qinghai-fields.jpg" loading="lazy" width="1400" height="1050" alt="Jiayu Shi seated on a hillside overlooking green and yellow canola fields and distant mountains"></div>
-            <figcaption><span class="fig-no">FIG. 26</span>Canola fields in Qinghai.</figcaption>
+            <figcaption><span class="fig-no">FIG. 36</span>Canola fields in Qinghai.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/travel-qinghai-valley.jpg" loading="lazy" width="1400" height="1050" alt="Jiayu Shi standing in a rocky river valley facing tall green mountains"></div>
-            <figcaption><span class="fig-no">FIG. 27</span>A mountain valley in Qinghai.</figcaption>
+            <figcaption><span class="fig-no">FIG. 37</span>A mountain valley in Qinghai.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/travel-wawu.jpg" loading="lazy" width="1600" height="1200" alt="Jiayu Shi and a friend raising paddles in a red kayak on a mountain lake"></div>
-            <figcaption><span class="fig-no">FIG. 28</span>Kayaking at Mount Wawu, Sichuan.</figcaption>
+            <figcaption><span class="fig-no">FIG. 38</span>Kayaking at Mount Wawu, Sichuan.</figcaption>
           </figure>
           <figure class="media">
             <div class="frame"><img src="assets/img/travel-pingtan.jpg" loading="lazy" width="1440" height="1080" alt="Silhouettes of friends raising their arms on a beach at dusk"></div>
-            <figcaption><span class="fig-no">FIG. 29</span>Sunset with friends on Pingtan Island.</figcaption>
+            <figcaption><span class="fig-no">FIG. 39</span>Sunset with friends on Pingtan Island.</figcaption>
           </figure>
         </div>
       </article>

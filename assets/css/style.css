@@ -199,6 +199,20 @@ figure.media video { cursor: default; object-fit: contain; background: #000; }
 figure.media:hover img { transform: scale(1.025); }
 figure.media.tall img { aspect-ratio: 3 / 4; }
 figure.media.wide img { aspect-ratio: 16 / 9; }
+figure.media.square img { aspect-ratio: 1 / 1; }
+figure.media.wide video { aspect-ratio: 16 / 9; }
+figure.media.natural img { aspect-ratio: auto; height: auto; object-fit: contain; }
+
+/* Full-width part of a project page, below the text and media columns */
+.feature-extra { padding: 0 40px 40px; }
+.table-wrap { overflow-x: auto; margin: 4px 0 28px; border: 1px solid var(--line); border-radius: 10px; }
+.voice-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.voice-table th { text-align: left; background: var(--navy); color: #fff; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 10px 14px; white-space: nowrap; }
+.voice-table td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.voice-table td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.voice-table tbody tr:nth-child(even) td { background: var(--bg-alt); }
+.voice-table q { font-style: italic; }
+@media (max-width: 600px) { .feature-extra { padding: 0 18px 24px; } }
 figure.media figcaption { padding: 14px 16px 16px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
 figure.media .fig-no { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--gold-dark); margin-right: 6px; }
 figure.media .source { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
