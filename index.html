@@ -539,6 +539,15 @@
               (Fig.&nbsp;10). Now a sentence that should take 5,309&nbsp;milliseconds takes exactly that.
             </li>
             <li>
+              <strong>A string of smaller software bugs.</strong> New features kept bringing new bugs, so I fixed them one at
+              a time: make the bug happen again, read the board&rsquo;s log over USB, then change one thing. After a voice clip,
+              the clock froze: the screen stopped updating and the buttons did nothing, because the sound interrupt was using
+              all of the processor&rsquo;s time. Besides the faster update above, the sound timer now switches itself off when
+              a clip ends. The compiler refused to build because some text might not fit its memory buffer, so I made the
+              buffers larger and cut every screen line to length in one place. And one tip showed as &ldquo;Take a deep
+              breat&rdquo; because that row only fits 17&nbsp;characters; it now reads &ldquo;Take deep breaths.&rdquo;
+            </li>
+            <li>
               <strong>Wi-Fi said &ldquo;network not found.&rdquo;</strong> My phone hotspot was on, but my laptop showed it
               was running on the 5&nbsp;GHz band, because the phone itself was connected to my apartment&rsquo;s Wi-Fi. This
               chip only supports 2.4&nbsp;GHz. Turning off the phone&rsquo;s Wi-Fi moved the hotspot to 2.4&nbsp;GHz, and the
