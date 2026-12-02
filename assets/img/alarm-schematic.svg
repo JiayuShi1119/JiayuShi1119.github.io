@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1650" height="1020" font-family="Consolas, 'DejaVu Sans Mono', Menlo, 'Courier New', monospace">
+<title>Circuit schematic of the AlarmWeather clock: an ESP32-C6 board drives a speaker through a 2N3904 transistor, reads four push buttons and a five-way joystick, and talks to a uLCD-144G2 screen over UART</title>
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#12355a" stroke-width="1"/></pattern>
+  <style>
+    .w { stroke: #dbe4ee; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .pw { stroke: #e06c75; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .c { stroke: #dbe4ee; stroke-width: 2; fill: #0b2440; }
+    .dot { fill: #dbe4ee; }
+    .t { fill: #dbe4ee; font-size: 13px; }
+    .pin { fill: #dbe4ee; font-size: 12.5px; }
+    .m { fill: #8fa2b8; font-size: 11.5px; }
+    .r { fill: #e06c75; font-size: 12.5px; font-weight: 700; }
+    .g { fill: #b3a369; }
+  </style>
+</defs>
+<rect width="1100" height="680" fill="#0b2440"/>
+<rect width="1100" height="680" fill="url(#grid)"/>
+
+<!-- title -->
+<text x="24" y="34" class="g" font-size="17" font-weight="700">AlarmWeather circuit schematic</text>
+<text x="24" y="54" class="m">ECE 2035 lab kit on one breadboard, powered from the laptop's USB port</text>
+
+<!-- ===== speaker driver: 5V -> speaker -> Q1 2N3904 -> GND, base <- R1 300 ohm <- GPIO3 ===== -->
+<path class="pw" d="M156 96H184"/><path class="w" d="M170 96V120"/>
+<text x="170" y="88" text-anchor="middle" class="r">5V</text>
+<rect x="162" y="120" width="16" height="34" class="w"/>
+<path class="w" d="M162 126L142 110V164L162 148"/>
+<text x="184" y="133" class="m">+</text><text x="184" y="152" class="m">&#8722;</text>
+<text x="134" y="134" text-anchor="end" class="t">LS1</text>
+<text x="134" y="150" text-anchor="end" class="m">speaker</text>
+<path class="w" d="M170 154V206L192 220"/>
+<circle cx="184" cy="228" r="24" class="w"/>
+<path class="w" d="M192 213V243" stroke-width="3"/>
+<path class="w" d="M192 236L170 250V290"/>
+<path class="dot" d="M173.3 247.9L183 246.5L178.8 239.7Z"/>
+<path class="w" d="M156 290H184M161 296H179M166 302H174"/>
+<path class="w" d="M192 228H262l5-8 10 16 10-16 10 16 10-16 10 16 10-16 5 8H470"/>
+<text x="297" y="210" text-anchor="middle" class="t">R1 300 &#937;</text>
+<text x="405" y="220" text-anchor="middle" class="g" font-size="11.5">PWM</text>
+<text x="214" y="270" class="t">Q1 2N3904</text>
+<text x="214" y="287" class="m">switches the speaker</text>
+<text x="214" y="301" class="m">62,500 times a second</text>
+
+<!-- ===== push buttons PB0-PB3: GPIO -> button -> GND ===== -->
+<g>
+  <path class="w" d="M200 380H256.5M303.5 380H470M254 369H306M280 369V361M272 361H288"/>
+  <circle cx="260" cy="380" r="3.5" class="c"/><circle cx="300" cy="380" r="3.5" class="c"/>
+  <text x="280" y="355" text-anchor="middle" class="t">PB0</text>
+
+  <path class="w" d="M200 430H256.5M303.5 430H470M254 419H306M280 419V411M272 411H288"/>
+  <circle cx="260" cy="430" r="3.5" class="c"/><circle cx="300" cy="430" r="3.5" class="c"/>
+  <text x="280" y="405" text-anchor="middle" class="t">PB1</text>
+
+  <path class="w" d="M200 480H256.5M303.5 480H470M254 469H306M280 469V461M272 461H288"/>
+  <circle cx="260" cy="480" r="3.5" class="c"/><circle cx="300" cy="480" r="3.5" class="c"/>
+  <text x="280" y="455" text-anchor="middle" class="t">PB2</text>
+
+  <path class="w" d="M200 530H256.5M303.5 530H470M254 519H306M280 519V511M272 511H288"/>
+  <circle cx="260" cy="530" r="3.5" class="c"/><circle cx="300" cy="530" r="3.5" class="c"/>
+  <text x="280" y="505" text-anchor="middle" class="t">PB3</text>
+
+  <path class="w" d="M200 380V570"/>
+  <circle cx="200" cy="430" r="3.5" class="dot"/><circle cx="200" cy="480" r="3.5" class="dot"/><circle cx="200" cy="530" r="3.5" class="dot"/>
+  <path class="w" d="M186 570H214M191 576H209M196 582H204"/>
+  <text x="226" y="578" class="m">pressed = LOW (internal pull-ups)</text>
+</g>
+
+<!-- ===== ESP32-C6 board ===== -->
+<rect x="470" y="130" width="260" height="480" rx="8" fill="#0f2f52" stroke="#b3a369" stroke-width="2"/>
+<path class="w" d="M540 130V100"/><path class="pw" d="M526 100H554"/>
+<text x="540" y="92" text-anchor="middle" class="r">5V</text>
+<text x="562" y="104" class="m">from USB</text>
+<text x="540" y="150" text-anchor="middle" class="m">5V</text>
+<path class="w" d="M600 610V636M586 636H614M591 642H609M596 648H604"/>
+<text x="600" y="598" text-anchor="middle" class="m">GND</text>
+
+<g class="pin">
+  <text x="480" y="232">GPIO3</text>
+  <text x="480" y="384">GPIO6</text>
+  <text x="480" y="434">GPIO7</text>
+  <text x="480" y="484">GPIO0</text>
+  <text x="480" y="534">GPIO1</text>
+</g>
+<g class="pin" text-anchor="end">
+  <text x="720" y="174">GPIO19</text>
+  <text x="720" y="214">GPIO22</text>
+  <text x="720" y="254">GPIO21</text>
+  <text x="720" y="294">GPIO23</text>
+  <text x="720" y="334">GPIO20</text>
+  <text x="720" y="458">TX GPIO10</text>
+  <text x="720" y="498">RX GPIO9</text>
+  <text x="720" y="538">GPIO18</text>
+</g>
+<g text-anchor="middle">
+  <text x="600" y="345" class="m">U1</text>
+  <text x="600" y="372" class="g" font-size="21" font-weight="700">ESP32-C6</text>
+  <text x="600" y="392" class="t">DevKitC-1</text>
+  <text x="600" y="414" class="m">160 MHz RISC-V</text>
+  <text x="600" y="430" class="m">Wi-Fi 2.4 GHz</text>
+</g>
+
+<!-- ===== 5-way joystick: each direction shorts its GPIO to the common pin (GND) ===== -->
+<text x="955" y="134" text-anchor="middle" class="t">SW1 joystick (5-way)</text>
+<rect x="880" y="144" width="150" height="212" rx="6" fill="#0f2f52" stroke="#5f7fa3" stroke-width="1.5"/>
+<g>
+  <path class="w" d="M730 170H936.5M943 170L972 160M979.5 170H1000"/>
+  <circle cx="940" cy="170" r="3.5" class="c"/><circle cx="976" cy="170" r="3.5" class="c"/>
+  <text x="888" y="164" class="m">UP</text>
+
+  <path class="w" d="M730 210H936.5M943 210L972 200M979.5 210H1000"/>
+  <circle cx="940" cy="210" r="3.5" class="c"/><circle cx="976" cy="210" r="3.5" class="c"/>
+  <text x="888" y="204" class="m">DOWN</text>
+
+  <path class="w" d="M730 250H936.5M943 250L972 240M979.5 250H1000"/>
+  <circle cx="940" cy="250" r="3.5" class="c"/><circle cx="976" cy="250" r="3.5" class="c"/>
+  <text x="888" y="244" class="m">LEFT</text>
+
+  <path class="w" d="M730 290H936.5M943 290L972 280M979.5 290H1000"/>
+  <circle cx="940" cy="290" r="3.5" class="c"/><circle cx="976" cy="290" r="3.5" class="c"/>
+  <text x="888" y="284" class="m">RIGHT</text>
+
+  <path class="w" d="M730 330H936.5M943 330L972 320M979.5 330H1000"/>
+  <circle cx="940" cy="330" r="3.5" class="c"/><circle cx="976" cy="330" r="3.5" class="c"/>
+  <text x="888" y="324" class="m">CENTER</text>
+
+  <path class="w" d="M1000 170V380"/>
+  <circle cx="1000" cy="210" r="3.5" class="dot"/><circle cx="1000" cy="250" r="3.5" class="dot"/>
+  <circle cx="1000" cy="290" r="3.5" class="dot"/><circle cx="1000" cy="330" r="3.5" class="dot"/>
+  <path class="w" d="M986 380H1014M991 386H1009M996 392H1004"/>
+  <text x="1008" y="372" class="m">COM</text>
+</g>
+
+<!-- ===== uLCD-144G2 screen over UART ===== -->
+<text x="805" y="440" text-anchor="middle" class="m">UART 115,200 baud</text>
+<path class="w" d="M730 454H880M730 494H880M730 534H880"/>
+<path class="dot" d="M800 449L810 454L800 459Z"/>
+<path class="dot" d="M810 489L800 494L810 499Z"/>
+<path class="dot" d="M800 529L810 534L800 539Z"/>
+<text x="805" y="524" text-anchor="middle" class="m">reset</text>
+<rect x="880" y="432" width="190" height="168" rx="6" fill="#0f2f52" stroke="#5f7fa3" stroke-width="1.5"/>
+<g class="pin">
+  <text x="888" y="458">RX</text>
+  <text x="888" y="498">TX</text>
+  <text x="888" y="538">RES</text>
+</g>
+<g text-anchor="middle">
+  <text x="995" y="478" class="m">U2</text>
+  <text x="995" y="500" class="t" font-size="14" font-weight="700">uLCD-144G2</text>
+  <text x="995" y="518" class="m">128 &#215; 128 color</text>
+</g>
+<path class="w" d="M1050 432V412"/><path class="pw" d="M1036 412H1064"/>
+<text x="1050" y="404" text-anchor="middle" class="r">5V</text>
+<path class="w" d="M1050 600V622M1036 622H1064M1041 628H1059M1046 634H1054"/>
+
+<!-- legend -->
+<text x="24" y="664" class="m">All ground symbols are one shared ground. Every 5V point is the laptop's USB power, passed through the ESP32 board.</text>
+</svg>
